@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #1b2136;
+  --color-crimson: #a51c30;
+  --color-terang: #e3e5e5;
+  --color-gelap: #0e0e0e;
+  --font-serif: "Lora", Georgia, serif;
+  --font-sans: "Inter", sans-serif;
+}
+
+body {
+  font-family: var(--font-sans);
+  margin: 0;
+}
