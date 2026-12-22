@@ -1,15 +1,48 @@
+
+/* Mengaktifkan Tailwind CSS */
 @import "tailwindcss";
 
-@theme {
-  --color-navy: #1b2136;
-  --color-crimson: #a51c30;
-  --color-terang: #e3e5e5;
-  --color-gelap: #0e0e0e;
-  --font-serif: "Lora", Georgia, serif;
-  --font-sans: "Inter", sans-serif;
+/* Pengaturan dasar website */
+* {
+  box-sizing: border-box;
 }
 
 body {
-  font-family: var(--font-sans);
   margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: white;
+  color: #222;
+}
+
+/* Warna utama Harvard */
+:root {
+  --harvard-red: #a51c30;
+  --harvard-dark: #5c1020;
+}
+
+/* Pengaturan link */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Efek tombol */
+button {
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  opacity: 0.8;
+}
+
+/* Gambar responsif */
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Scroll halus */
+html {
+  scroll-behavior: smooth;
 }

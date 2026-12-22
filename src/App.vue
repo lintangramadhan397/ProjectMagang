@@ -1,13 +1,17 @@
 <script setup>
-import NavbarHeader from './components/NavbarHeader.vue'
-import HeroBanner from './components/HeroBanner.vue'
-import MainContent from './components/MainContent.vue'
-import FooterSection from './components/FooterSection.vue'
+import Navbar from './components/Navbar.vue'
+import Hero from './components/Hero.vue'
+import Features from './components/Features.vue'
+import Footer from './components/Footer.vue'
 </script>
 
 <template>
-  <NavbarHeader />
-  <HeroBanner />
-  <MainContent />
-  <FooterSection />
+  <Navbar />
+
+  <main>
+    <Hero />
+    <Features />
+  </main>
+
+  <Footer />
 </template>
