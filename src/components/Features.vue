@@ -1,10 +1,30 @@
 <script setup>
+import { computed, onMounted, ref } from 'vue'
 import NewsCard from './NewsCard.vue'
-import { news } from '../data/news'
-import { topics } from '../data/topics'
+import { news as localNews } from '../data/news'
+import { topics as localTopics } from '../data/topics'
 
-const mainStory = news[0]
-const otherNews = news.slice(1)
+const news = ref(localNews)
+const topics = ref(localTopics)
+
+const mainStory = computed(() => news.value[0])
+const otherNews = computed(() => news.value.slice(1))
+
+onMounted(async () => {
+  try {
+    const [newsResponse, topicsResponse] = await Promise.all([
+      fetch('/api/news'),
+      fetch('/api/topics'),
+    ])
+    if (!newsResponse.ok || !topicsResponse.ok) {
+      throw new Error('Server membalas dengan error')
+    }
+    news.value = await newsResponse.json()
+    topics.value = await topicsResponse.json()
+  } catch (error) {
+    console.warn('API tidak tersedia, memakai data lokal.', error)
+  }
+})
 
 function useFallback(event) {
   event.target.src = '/images/hero.jpg'

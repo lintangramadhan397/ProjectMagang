@@ -9,4 +9,9 @@ export default defineConfig({
     apply: 'serve',
   },
   plugins: [vue(), tailwindcss()],
+  server: {
+    proxy: {
+      '/api': 'http://localhost:3000',
+    },
+  },
 })
