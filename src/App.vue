@@ -1,7 +1,5 @@
 <script setup>
 import Navbar from './components/Navbar.vue'
-import Hero from './components/Hero.vue'
-import Features from './components/Features.vue'
 import Footer from './components/Footer.vue'
 </script>
 
@@ -9,8 +7,7 @@ import Footer from './components/Footer.vue'
   <Navbar />
 
   <main>
-    <Hero />
-    <Features />
+    <router-view />
   </main>
 
   <Footer />
